@@ -10,7 +10,7 @@ index 98a0883..0000000 100644
  
      val display = remember(context) {
          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-@@ -207,6 +208,13 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+@@ -207,4 +208,11 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
          }
      }
  
@@ -25,7 +25,7 @@ index 98a0883..0000000 100644
      LaunchedEffect(lastInteractionTime, delayAfterInteraction) {
          if (delayAfterInteraction) {
              isInactive = false
-@@ -349,8 +357,14 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+@@ -349,8 +356,14 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
              .pointerInput(Unit) {
                  awaitPointerEventScope {
 +                    var twoFingerGestureWasDown = false
@@ -40,7 +40,7 @@ index 98a0883..0000000 100644
                          lastInteractionTime = System.currentTimeMillis()
                      }
                  }
-@@ -450,7 +464,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+@@ -450,7 +463,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
          // settings button
          AnimatedVisibility(
 -            visible = !hideControlsOnIdle || !isControlsInactive,
@@ -48,7 +48,7 @@ index 98a0883..0000000 100644
              enter = fadeIn(),
              exit = fadeOut(),
              modifier = Modifier
-@@ -471,7 +485,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+@@ -471,7 +484,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
          // layouts button
          AnimatedVisibility(
 -            visible = !hideControlsOnIdle || !isControlsInactive,
@@ -56,7 +56,7 @@ index 98a0883..0000000 100644
              enter = fadeIn(),
              exit = fadeOut(),
              modifier = Modifier
-@@ -494,7 +508,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+@@ -494,7 +507,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
          // customization button
          AnimatedVisibility(
 -            visible = activePage != null && hasCustomization && (!hideControlsOnIdle || !isControlsInactive),
