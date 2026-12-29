@@ -1,6 +1,9 @@
 name: build patched apk
 
 on:
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
