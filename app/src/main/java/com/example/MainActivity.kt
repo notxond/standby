@@ -528,7 +528,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
 
         // layouts button
         AnimatedVisibility(
-            visible = !hideControlsOnIdle || !isControlsInactive,
+            visible = forceControlsVisible,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
