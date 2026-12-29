@@ -112,8 +112,14 @@ class MainActivity : ComponentActivity() {
       Log.e("MainActivity", "Could not start rotation monitor", e)
     }
 
-    setShowWhenLocked(true)
-    setTurnScreenOn(true)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+      setShowWhenLocked(true)
+      setTurnScreenOn(true)
+    }
+    if (Build.VERSION.SDK_INT >= 33 &&
+      checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7103)
+    }
     
     // keep screen on
     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
