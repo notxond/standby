@@ -25,7 +25,7 @@ jobs:
           fi
           echo "using sdkmanager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" --install "platforms;android-36" "platforms;android-36-ext1" "build-tools;36.0.0"
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
       - name: set up gradle
         uses: gradle/actions/setup-gradle@v4
       - name: build debug apk
