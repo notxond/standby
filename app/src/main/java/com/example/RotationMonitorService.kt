@@ -90,7 +90,7 @@ class RotationMonitorService : Service(), SensorEventListener {
 
     private fun buildMonitorNotification(): Notification =
         NotificationCompat.Builder(this, MONITOR_CHANNEL)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle("standby rotation monitor")
             .setContentText("watching for landscape rotation")
             .setOngoing(true)
