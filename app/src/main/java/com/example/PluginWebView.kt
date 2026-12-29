@@ -50,6 +50,7 @@ fun PluginWebView(
                     allowFileAccess = false
                     allowFileAccessFromFileURLs = false
                     allowUniversalAccessFromFileURLs = false
+                    mediaPlaybackRequiresUserGesture = false
                     cacheMode = WebSettings.LOAD_DEFAULT
                     useWideViewPort = false
                     loadWithOverviewMode = false
