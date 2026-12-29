@@ -1,6 +1,8 @@
 package com.example
 
 import android.os.Bundle
+import android.content.res.Configuration
+import android.content.pm.ActivityInfo
 import android.os.Build
 import android.view.Display
 import android.app.Activity
@@ -97,6 +99,21 @@ class MainActivity : ComponentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+
+    // Start the rotation monitor while the app is in use.
+    try {
+      val monitorIntent = Intent(this, RotationMonitorService::class.java)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        startForegroundService(monitorIntent)
+      } else {
+        startService(monitorIntent)
+      }
+    } catch (e: Exception) {
+      Log.e("MainActivity", "Could not start rotation monitor", e)
+    }
+
+    setShowWhenLocked(true)
+    setTurnScreenOn(true)
     
     // keep screen on
     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -118,6 +135,13 @@ class MainActivity : ComponentActivity() {
       MyApplicationTheme(darkTheme = true) {
         StandbyScreen(window = window)
       }
+    }
+  }
+
+  override fun onConfigurationChanged(newConfig: Configuration) {
+    super.onConfigurationChanged(newConfig)
+    if (newConfig.orientation == Configuration.ORIENTATION_PORTRAIT) {
+      finish()
     }
   }
 }
