@@ -187,6 +187,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
     var lastInteractionTime by remember { mutableStateOf(System.currentTimeMillis()) }
     var isInactive by remember { mutableStateOf(true) }
     var isControlsInactive by remember { mutableStateOf(false) }
+    var forceControlsVisible by remember { mutableStateOf(false) }
 
     val display = remember(context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -215,6 +216,14 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
         isControlsInactive = false
         delay(5000L)
         isControlsInactive = true
+    }
+
+    // Show the floating controls briefly after a two-finger touch.
+    LaunchedEffect(forceControlsVisible) {
+        if (forceControlsVisible) {
+            delay(3000L)
+            forceControlsVisible = false
+        }
     }
 
     LaunchedEffect(lastInteractionTime, delayAfterInteraction) {
@@ -380,8 +389,14 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
             .background(Color(0xFF0A0A0A))
             .pointerInput(Unit) {
                 awaitPointerEventScope {
+                    var twoFingerGestureWasDown = false
                     while (true) {
-                        awaitPointerEvent(PointerEventPass.Initial)
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val twoFingersDown = event.changes.count { it.pressed } >= 2
+                        if (twoFingersDown && !twoFingerGestureWasDown) {
+                            forceControlsVisible = true
+                        }
+                        twoFingerGestureWasDown = twoFingersDown
                         lastInteractionTime = System.currentTimeMillis()
                     }
                 }
@@ -489,7 +504,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
 
         // settings button
         AnimatedVisibility(
-            visible = !hideControlsOnIdle || !isControlsInactive,
+            visible = forceControlsVisible,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
@@ -544,7 +559,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
 
         // customization button
         AnimatedVisibility(
-            visible = activePage != null && hasCustomization && (!hideControlsOnIdle || !isControlsInactive),
+            visible = activePage != null && hasCustomization && forceControlsVisible,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
