@@ -1,0 +1,66 @@
+diff --git a/app/src/main/java/com/example/MainActivity.kt b/app/src/main/java/com/example/MainActivity.kt
+index 98a0883..0000000 100644
+--- a/app/src/main/java/com/example/MainActivity.kt
++++ b/app/src/main/java/com/example/MainActivity.kt
+@@ -177,6 +177,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+     var lastInteractionTime by remember { mutableStateOf(System.currentTimeMillis()) }
+     var isInactive by remember { mutableStateOf(true) }
+     var isControlsInactive by remember { mutableStateOf(false) }
++    var forceControlsVisible by remember { mutableStateOf(false) }
+ 
+     val display = remember(context) {
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+@@ -207,6 +208,13 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+         }
+     }
+ 
++    // Reveal the three floating controls for three seconds after a two-finger tap.
++    LaunchedEffect(forceControlsVisible) {
++        if (forceControlsVisible) {
++            delay(3000L)
++            forceControlsVisible = false
++        }
++    }
++
+     LaunchedEffect(lastInteractionTime, delayAfterInteraction) {
+         if (delayAfterInteraction) {
+             isInactive = false
+@@ -349,8 +357,14 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+             .pointerInput(Unit) {
+                 awaitPointerEventScope {
++                    var twoFingerGestureWasDown = false
+                     while (true) {
+-                        awaitPointerEvent(PointerEventPass.Initial)
++                        val event = awaitPointerEvent(PointerEventPass.Initial)
++                        val twoFingersDown = event.changes.count { it.pressed } >= 2
++                        if (twoFingersDown && !twoFingerGestureWasDown) {
++                            forceControlsVisible = true
++                        }
++                        twoFingerGestureWasDown = twoFingersDown
+                         lastInteractionTime = System.currentTimeMillis()
+                     }
+                 }
+@@ -450,7 +464,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+         // settings button
+         AnimatedVisibility(
+-            visible = !hideControlsOnIdle || !isControlsInactive,
++            visible = forceControlsVisible,
+             enter = fadeIn(),
+             exit = fadeOut(),
+             modifier = Modifier
+@@ -471,7 +485,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+         // layouts button
+         AnimatedVisibility(
+-            visible = !hideControlsOnIdle || !isControlsInactive,
++            visible = forceControlsVisible,
+             enter = fadeIn(),
+             exit = fadeOut(),
+             modifier = Modifier
+@@ -494,7 +508,7 @@ fun StandbyScreen(window: android.view.Window, viewModel: StandbyViewModel = vie
+         // customization button
+         AnimatedVisibility(
+-            visible = activePage != null && hasCustomization && (!hideControlsOnIdle || !isControlsInactive),
++            visible = activePage != null && hasCustomization && forceControlsVisible,
+             enter = fadeIn(),
+             exit = fadeOut(),
+             modifier = Modifier
