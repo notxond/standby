@@ -1,0 +1,12 @@
+diff --git a/app/src/main/java/com/example/PluginWebView.kt b/app/src/main/java/com/example/PluginWebView.kt
+index d1f5f33..698d80a 100644
+--- a/app/src/main/java/com/example/PluginWebView.kt
++++ b/app/src/main/java/com/example/PluginWebView.kt
+@@ -50,6 +50,7 @@ fun PluginWebView(
+                     allowFileAccess = false
+                     allowFileAccessFromFileURLs = false
+                     allowUniversalAccessFromFileURLs = false
++                    mediaPlaybackRequiresUserGesture = false // allow plugins to autoplay video/audio
+                     cacheMode = WebSettings.LOAD_DEFAULT
+                     useWideViewPort = false
+                     loadWithOverviewMode = false
